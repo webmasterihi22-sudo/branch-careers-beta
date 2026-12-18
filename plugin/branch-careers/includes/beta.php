@@ -28,11 +28,11 @@ add_filter(
 	}
 );
 
-/* Password gate for signed-out visitors. Signed-in users (admins, branch managers) pass straight through. */
+/* Password gate for everyone, signed in or not: WordPress Playground signs every visitor in as an admin, so login can't be the test. */
 add_action(
 	'template_redirect',
 	function () {
-		if ( ! bc_beta_on() || is_user_logged_in() ) {
+		if ( ! bc_beta_on() ) {
 			return;
 		}
 		$cookie = isset( $_COOKIE['bc_beta'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['bc_beta'] ) ) : '';
@@ -119,3 +119,6 @@ add_action(
 		}
 	}
 );
+
+/* Keep the beta front end clean; wp-admin stays reachable at /wp-admin. */
+add_filter( 'show_admin_bar', function ( $show ) { return bc_beta_on() ? false : $show; } );
