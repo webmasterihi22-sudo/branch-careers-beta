@@ -10,12 +10,9 @@
 <a class="screen-reader-text" href="#main">Skip to content</a>
 <header class="bct-header">
 	<div class="bct-wrap bct-header-inner">
-		<a class="bct-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'medium', false, array( 'class' => 'bct-brand-img' ) ); ?>
-			<?php else : ?>
-				<span class="bct-brand-text"><?php bloginfo( 'name' ); ?></span>
-			<?php endif; ?>
+		<a class="bct-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>, Arete Wealth">
+			<img class="bct-brand-mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/arete-wealth-logo.png' ) ); ?>" alt="Arete Wealth" width="600" height="260">
+			<span class="bct-brand-text"><?php bloginfo( 'name' ); ?></span>
 		</a>
 		<nav class="bct-nav" aria-label="Main"><?php bct_nav(); ?></nav>
 	</div>
