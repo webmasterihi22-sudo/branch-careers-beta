@@ -1,9 +1,5 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "meta": {
-    "title": "Branch Careers beta",
-    "description": "Job board for independent advisory branches (beta)."
-  },
   "landingPage": "/",
   "preferredVersions": {
     "php": "8.2",
