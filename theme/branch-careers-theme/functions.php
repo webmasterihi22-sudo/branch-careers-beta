@@ -60,7 +60,7 @@ function bct_job_row( $job_id, $show_branch = true ) {
 				<span class="bct-job-sub"><?php echo esc_html( get_the_title( $branch ) ); ?></span>
 			<?php endif; ?>
 		</span>
-		<span class="bct-job-place"><?php echo esc_html( bc_branch_location( $branch ) ); ?></span>
+		<span class="bct-job-place" data-kind="<?php echo esc_attr( ( $type || $mode ) ? ', ' . trim( strtolower( $type . ( $mode ? ', ' . $mode : '' ) ), ', ' ) : '' ); ?>"><?php echo esc_html( bc_branch_location( $branch ) ); ?></span>
 		<span class="bct-job-kind"><?php echo esc_html( trim( $type . ( $mode ? ', ' . strtolower( $mode ) : '' ), ', ' ) ); ?></span>
 		<span class="bct-job-date"><?php echo esc_html( human_time_diff( get_post_time( 'U', true, $job_id ) ) . ' ago' ); ?></span>
 	</a>
@@ -72,7 +72,7 @@ function bct_branch_card( $branch_id ) {
 	$open = (int) get_post_meta( $branch_id, '_bc_open_jobs', true );
 	$svc  = array_map( function ( $k ) { return bc_services()[ $k ]; }, bc_branch_services( $branch_id ) );
 	?>
-	<a class="bct-branch<?php echo $open ? ' is-hiring' : ''; ?>" href="<?php echo esc_url( get_permalink( $branch_id ) ); ?>">
+	<a class="bct-branch<?php echo $open ? ' is-hiring' : ''; ?><?php echo 'dark' === bc_meta( $branch_id, 'logo_bg' ) ? ' is-dark-logo' : ''; ?>" href="<?php echo esc_url( get_permalink( $branch_id ) ); ?>">
 		<span class="bct-branch-logo"><?php echo bc_branch_logo( $branch_id, 'lg' ); // phpcs:ignore ?></span>
 		<span class="bct-branch-name"><?php echo esc_html( get_the_title( $branch_id ) ); ?></span>
 		<span class="bct-branch-loc"><?php echo esc_html( bc_branch_location( $branch_id ) ); ?></span>
@@ -137,4 +137,33 @@ function bct_state_map() {
 function bct_opt( $key, $default ) {
 	$v = get_option( $key );
 	return $v ? $v : $default;
+}
+
+/** Stock photography (Unsplash, free license), served from Unsplash's image CDN at the width asked for. */
+function bct_photo( $key, $w = 1600 ) {
+	$ids = array(
+		'street' => 'photo-1761839259488-2bdeeae794f5', // small-town main street at dusk
+		'desk'   => 'photo-1517048676732-d65bc937f952', // meeting at a wooden table
+		'office' => 'photo-1704655295066-681e61ecca6b', // wood-panelled private office
+		'shops'  => 'photo-1696699651613-b81a429a0fec', // storefront offices on a town street
+	);
+	return 'https://images.unsplash.com/' . $ids[ $key ] . '?auto=format&fit=crop&q=70&w=' . (int) $w;
+}
+
+/** Big logo tile for the home page logo wall. */
+function bct_logo_tile( $branch_id ) {
+	$open = (int) get_post_meta( $branch_id, '_bc_open_jobs', true );
+	$dark = 'dark' === bc_meta( $branch_id, 'logo_bg' );
+	?>
+	<a class="bct-wall-tile<?php echo $dark ? ' is-dark' : ''; ?>" href="<?php echo esc_url( get_permalink( $branch_id ) ); ?>">
+		<span class="bct-wall-logo"><?php echo bc_branch_logo( $branch_id, 'xl' ); // phpcs:ignore ?></span>
+		<span class="bct-wall-meta">
+			<span class="bct-wall-name"><?php echo esc_html( get_the_title( $branch_id ) ); ?></span>
+			<span class="bct-wall-loc"><?php echo esc_html( bc_branch_location( $branch_id ) ); ?></span>
+		</span>
+		<?php if ( $open ) : ?>
+			<span class="bct-hiring"><?php echo esc_html( $open . ' open ' . ( 1 === $open ? 'role' : 'roles' ) ); ?></span>
+		<?php endif; ?>
+	</a>
+	<?php
 }

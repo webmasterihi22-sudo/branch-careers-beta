@@ -68,18 +68,18 @@ function bc_beta_gate_page( $error ) {
 <meta name="robots" content="noindex, nofollow">
 <title><?php echo esc_html( $name ); ?> beta</title>
 <style>
-	body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #123b34; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #18211f; }
+	body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1c2f4a; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #151b24; }
 	main { width: min(420px, 100% - 2rem); background: #fff; border-radius: 6px; padding: 2.25rem; }
-	h1 { font: 400 1.9rem/1.15 Georgia, serif; margin: 0 0 .4rem; color: #123b34; }
-	p { margin: 0 0 1.4rem; color: #56635f; }
+	h1 { font: 400 1.9rem/1.15 Georgia, serif; margin: 0 0 .4rem; color: #1c2f4a; }
+	p { margin: 0 0 1.4rem; color: #56606d; }
 	label { display: block; font-weight: 500; font-size: .93rem; }
-	input { display: block; width: 100%; box-sizing: border-box; margin-top: .4rem; font: inherit; padding: .75rem .85rem; border: 1px solid #d6deda; border-radius: 4px; }
-	input:focus-visible { outline: 2px solid #a97c2f; border-color: #123b34; }
-	button { margin-top: 1rem; width: 100%; font: 600 .95rem/1 inherit; padding: .95rem; background: #123b34; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
-	button:hover { background: #0c2925; }
+	input { display: block; width: 100%; box-sizing: border-box; margin-top: .4rem; font: inherit; padding: .75rem .85rem; border: 1px solid #d8dee6; border-radius: 4px; }
+	input:focus-visible { outline: 2px solid #b0432b; border-color: #1c2f4a; }
+	button { margin-top: 1rem; width: 100%; font: 600 .95rem/1 inherit; padding: .95rem; background: #1c2f4a; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+	button:hover { background: #121f33; }
 	.err { color: #a3261b; background: #fbecea; padding: .6rem .8rem; border-radius: 4px; margin-bottom: 1rem; }
 	.signin { margin: 1.25rem 0 0; font-size: .88rem; }
-	a { color: #123b34; }
+	a { color: #1c2f4a; }
 </style>
 </head>
 <body>
@@ -115,7 +115,7 @@ add_action(
 	'wp_head',
 	function () {
 		if ( bc_beta_on() ) {
-			echo '<style>.bc-beta-bar{background:#a97c2f;color:#fff;text-align:center;font:500 .85rem/1.4 system-ui,sans-serif;padding:.45rem 1rem}</style>';
+			echo '<style>.bc-beta-bar{background:#b0432b;color:#fff;text-align:center;font:500 .85rem/1.4 system-ui,sans-serif;padding:.45rem 1rem}</style>';
 		}
 	}
 );
