@@ -1,0 +1,57 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Branch Careers beta",
+    "description": "Job board for independent advisory branches (beta)."
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": false,
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Branch Careers",
+        "blogdescription": "Careers at independent wealth management branches",
+        "permalink_structure": "/%postname%/",
+        "bc_beta_password": "willow-granite-harbor-22"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/webmasterihi22-sudo/branch-careers-beta",
+        "ref": "main",
+        "refType": "branch",
+        "path": "theme/branch-careers-theme"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/webmasterihi22-sudo/branch-careers-beta",
+        "ref": "main",
+        "refType": "branch",
+        "path": "plugin/branch-careers"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; foreach ( glob( WP_PLUGIN_DIR . '/*/demo-seed.php' ) as $f ) { require_once $f; } if ( function_exists( 'bc_demo_seed' ) ) { bc_demo_seed( '5n3E7D4CwNwy' ); } flush_rewrite_rules();"
+    }
+  ]
+}
