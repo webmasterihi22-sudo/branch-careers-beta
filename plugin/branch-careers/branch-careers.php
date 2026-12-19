@@ -22,6 +22,7 @@ require_once BC_DIR . 'includes/dashboard.php';
 require_once BC_DIR . 'includes/admin.php';
 require_once BC_DIR . 'includes/importer.php';
 require_once BC_DIR . 'includes/beta.php';
+require_once BC_DIR . 'includes/open-branch.php';
 
 register_activation_hook( __FILE__, 'bc_activate' );
 

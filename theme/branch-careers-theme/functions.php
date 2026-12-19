@@ -26,9 +26,10 @@ function bct_nav() {
 	$items = array(
 		home_url( '/jobs/' )     => 'Open roles',
 		home_url( '/branches/' ) => 'Branches',
+		home_url( '/open-a-branch/' ) => 'Open a branch',
 	);
 	foreach ( $items as $url => $label ) {
-		$active = ( 'Open roles' === $label && ( is_post_type_archive( 'bc_job' ) || is_singular( 'bc_job' ) ) ) || ( 'Branches' === $label && ( is_post_type_archive( 'bc_branch' ) || is_singular( 'bc_branch' ) ) );
+		$active = ( 'Open roles' === $label && ( is_post_type_archive( 'bc_job' ) || is_singular( 'bc_job' ) ) ) || ( 'Branches' === $label && ( is_post_type_archive( 'bc_branch' ) || is_singular( 'bc_branch' ) ) ) || ( 'Open a branch' === $label && function_exists( 'bc_is_open_branch' ) && bc_is_open_branch() );
 		echo '<a class="' . ( $active ? 'is-active' : '' ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 	}
 	echo '<a class="bct-nav-cta" href="' . esc_url( function_exists( 'bc_portal_url' ) ? bc_portal_url() : home_url( '/branch-portal/' ) ) . '">' . ( is_user_logged_in() ? 'Branch Portal' : 'Branch sign in' ) . '</a>';

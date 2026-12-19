@@ -245,6 +245,7 @@ function bc_settings_page() {
 		update_option( 'blogdescription', bc_post( 'tagline' ) );
 		update_option( 'bc_network_name', bc_post( 'network_name' ) );
 		update_option( 'bc_fallback_email', bc_post( 'fallback_email', 'email' ) );
+		update_option( 'bc_recruiting_email', bc_post( 'recruiting_email', 'email' ) );
 		update_option( 'bc_hero_title', bc_post( 'hero_title' ) );
 		update_option( 'bc_hero_text', bc_post( 'hero_text', 'textarea' ) );
 		update_option( 'bc_disclosure', bc_post( 'disclosure', 'textarea' ) );
@@ -259,6 +260,7 @@ function bc_settings_page() {
 		'hero_title'     => array( 'Home page headline', get_option( 'bc_hero_title' ), 'text' ),
 		'hero_text'      => array( 'Home page intro', get_option( 'bc_hero_text' ), 'textarea' ),
 		'fallback_email' => array( 'Send applications here when a branch has no hiring email', get_option( 'bc_fallback_email', get_option( 'admin_email' ) ), 'email' ),
+		'recruiting_email' => array( 'Send "Open a branch" inquiries here', get_option( 'bc_recruiting_email', get_option( 'bc_fallback_email', get_option( 'admin_email' ) ) ), 'email' ),
 		'disclosure'     => array( 'Footer disclosure text', get_option( 'bc_disclosure' ), 'textarea' ),
 		'beta_password'  => array( 'Beta password (visitors must enter it; also hides the site from search engines). Clear it to go live.', get_option( 'bc_beta_password' ), 'text' ),
 		'beta_banner'    => array( 'Beta banner text', get_option( 'bc_beta_banner', 'Beta preview. Job listings are samples for review, not real openings.' ), 'text' ),

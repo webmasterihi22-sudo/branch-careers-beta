@@ -46,6 +46,16 @@ $roles   = array(
 	</div>
 </section>
 
+<section class="bct-ownband">
+	<div class="bct-wrap bct-ownband-inner">
+		<div>
+			<h2>Open your own branch at Arete</h2>
+			<p>Run your practice under your own name, with the brokerage, advisory, insurance and tax mix you choose. <?php echo (int) $total_b; ?> offices already do.</p>
+		</div>
+		<a class="bc-btn bc-btn--brass bc-btn--lg" href="<?php echo esc_url( home_url( '/open-a-branch/' ) ); ?>">How opening a branch works</a>
+	</div>
+</section>
+
 <section class="bct-section bct-section--fog">
 	<div class="bct-wrap">
 		<div class="bct-section-head">

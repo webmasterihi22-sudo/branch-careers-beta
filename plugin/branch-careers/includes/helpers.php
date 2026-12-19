@@ -173,6 +173,8 @@ function bc_flash() {
 	$msgs = array(
 		'applied'   => array( 'ok', 'Application sent. It went straight to the branch.' ),
 		'contacted' => array( 'ok', 'Message sent. It went straight to the branch.' ),
+		'inquired'  => array( 'ok', 'Thanks. Your inquiry went to Arete and someone will contact you directly. It is not shared with any branch.' ),
+		'inq_missing' => array( 'err', 'Please add your name and a valid email.' ),
 		'saved'     => array( 'ok', 'Saved.' ),
 		'job_saved' => array( 'ok', 'Job saved.' ),
 		'closed'    => array( 'ok', 'Job closed. It no longer shows on the site.' ),

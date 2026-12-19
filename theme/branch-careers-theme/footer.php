@@ -8,6 +8,7 @@
 		<nav class="bct-footer-nav" aria-label="Footer">
 			<a href="<?php echo esc_url( home_url( '/jobs/' ) ); ?>">Open roles</a>
 			<a href="<?php echo esc_url( home_url( '/branches/' ) ); ?>">Branches</a>
+			<a href="<?php echo esc_url( home_url( '/open-a-branch/' ) ); ?>">Open a branch</a>
 			<a href="<?php echo esc_url( bc_portal_url() ); ?>">For branches</a>
 		</nav>
 	</div>
